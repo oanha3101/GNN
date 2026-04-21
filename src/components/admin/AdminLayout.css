@@ -1,0 +1,252 @@
+/* ============================================
+   AdminLayout — Redesign spec §7
+   Synchronized with User theme
+   ============================================ */
+.admin-layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  /* Starfield background — same as user side */
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(123, 94, 234, 0.2), transparent),
+    radial-gradient(ellipse 50% 30% at 80% 60%, rgba(34, 211, 238, 0.06), transparent);
+}
+
+/* ── Sidebar ── */
+.admin-sidebar {
+  width: 240px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  flex-shrink: 0;
+}
+
+.admin-logo {
+  padding: 0 20px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+}
+
+.admin-logo .logo-icon { font-size: 22px; }
+.admin-logo .logo-text {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.admin-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-nav .nav-item {
+  padding: 10px 16px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 2px 8px 2px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
+  border-right: none;
+  font-family: var(--font-primary);
+}
+
+.admin-nav .nav-item:hover {
+  background: var(--accent-subtle);
+  color: var(--text-primary);
+}
+
+.admin-nav .nav-item.active {
+  background: var(--accent-subtle);
+  color: var(--accent-secondary);
+  border-left-color: var(--accent-primary);
+}
+
+.admin-status {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot.green { background: var(--color-success); box-shadow: 0 0 8px var(--color-success); }
+.dot.orange { background: var(--color-warning); box-shadow: 0 0 8px var(--color-warning); }
+
+/* ── Main Content ── */
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-header {
+  height: 64px;
+  background: rgba(8, 6, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  flex-shrink: 0;
+}
+
+.breadcrumb { font-size: 13px; color: var(--text-muted); }
+.header-actions { display: flex; align-items: center; gap: 20px; }
+.notif-badge { font-size: 14px; cursor: pointer; }
+.user-profile { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--font-primary);
+  transition: all 0.15s;
+}
+.logout-btn:hover {
+  background: var(--accent-subtle);
+  border-color: var(--accent-secondary);
+  color: var(--text-primary);
+}
+
+.admin-content {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* ── Dashboard View ── */
+.admin-dashboard-view {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s;
+}
+.stat-card:hover {
+  border-color: var(--border-default);
+}
+
+.stat-card h3 { margin: 0 0 6px 0; font-size: 22px; font-weight: 700; color: var(--text-primary); }
+.trend { font-size: 12px; color: var(--text-muted); }
+.trend.positive { color: var(--color-success); }
+
+.resource-monitor {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.monitor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.util-text { color: var(--cyan-primary); font-weight: 600; font-size: 14px; }
+
+.usage-bar-container {
+  height: 8px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.usage-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--cyan-primary));
+  border-radius: var(--radius-full);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.grid-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+
+.grid-item h3 {
+  margin: 0 0 16px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 10px;
+}
+
+.org-list, .user-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.org-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.org-list li:last-child { border-bottom: none; }
+
+.user-list li {
+  padding: 8px 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}

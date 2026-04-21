@@ -1,0 +1,167 @@
+/* Admin Common Styles */
+
+.admin-view {
+  display: flex;
+  flex-direction: column;
+}
+
+.view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+
+.view-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.view-subtitle {
+  color: #8080a0;
+  font-size: 14px;
+}
+
+.admin-table-container {
+  overflow: hidden;
+  border: 1px solid rgba(123, 47, 255, 0.15);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #8080a0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(123, 47, 255, 0.1);
+}
+
+.admin-table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  font-size: 14px;
+  color: #c0c0d0;
+}
+
+.admin-table tr:hover td {
+  background: rgba(123, 47, 255, 0.05);
+}
+
+/* Badges & Dots */
+.plan-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.plan-badge.enterprise { background: rgba(0, 229, 255, 0.2); color: #00E5FF; }
+.plan-badge.pro { background: rgba(123, 47, 255, 0.2); color: #7B2FFF; }
+.plan-badge.starter { background: rgba(105, 255, 71, 0.2); color: #69FF47; }
+.plan-badge.free { background: rgba(158, 158, 158, 0.2); color: #9E9E9E; }
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-dot.active { background: #00ff88; box-shadow: 0 0 10px #00ff88; }
+.status-dot.suspended { background: #ff4444; box-shadow: 0 0 10px #ff4444; }
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-badge.running { background: rgba(0, 229, 255, 0.15); color: #00E5FF; border: 1px solid rgba(0, 229, 255, 0.3); }
+.status-badge.queued { background: rgba(255, 170, 0, 0.15); color: #FFAA00; border: 1px solid rgba(255, 170, 0, 0.3); }
+.status-badge.failed { background: rgba(255, 68, 68, 0.15); color: #FF4444; border: 1px solid rgba(255, 68, 68, 0.3); }
+
+/* Inputs */
+.admin-input, .admin-select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: #fff;
+  font-family: inherit;
+}
+
+.admin-input:focus {
+  border-color: var(--accent-primary);
+  outline: none;
+}
+
+/* Utils */
+.text-right { text-align: right; }
+.font-bold { font-weight: 700; color: #fff; }
+.mono { font-family: var(--font-mono); }
+.text-xs { font-size: 12px; }
+.text-muted { color: #8080a0; }
+.text-danger { color: #ff4444; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-8 { margin-bottom: 8px; }
+.p-20 { padding: 20px; }
+.p-24 { padding: 24px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-row { display: flex; align-items: center; }
+.gap-24 { gap: 24px; }
+.block { display: block; }
+
+.action-icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 8px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.action-icon-btn:hover { opacity: 1; }
+
+/* Progress Mini */
+.progress-mini-track {
+  width: 60px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  margin-bottom: 4px;
+  overflow: hidden;
+}
+
+.progress-mini-fill {
+  height: 100%;
+  background: var(--accent-primary);
+}
+
+.actor-tag {
+  background: rgba(123, 47, 255, 0.1);
+  color: #7B2FFF;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.action-code {
+  color: #00E5FF;
+  font-weight: 700;
+}

@@ -1,0 +1,21 @@
+.particle-background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background: #0A0012;
+}
+
+/* Đảm bảo toàn bộ app có nền trong suốt để thấy được lớp Particle bên dưới */
+#root, .dashboard {
+  background: transparent !important;
+}
+
+.viewport-center canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}

@@ -1,0 +1,167 @@
+.profile-settings {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.ps-header {
+  margin-bottom: 32px;
+}
+
+.ps-title {
+  font-size: 28px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.ps-subtitle {
+  color: #8080a0;
+  font-size: 14px;
+}
+
+.ps-container {
+  display: flex;
+  min-height: 500px;
+  overflow: hidden;
+}
+
+.ps-sidebar {
+  width: 240px;
+  background: rgba(255, 255, 255, 0.02);
+  border-right: 1px solid rgba(123, 47, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.ps-tab {
+  background: transparent;
+  border: none;
+  color: #8080a0;
+  text-align: left;
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-right: 3px solid transparent;
+}
+
+.ps-tab:hover {
+  background: rgba(123, 47, 255, 0.05);
+  color: #fff;
+}
+
+.ps-tab.active {
+  background: rgba(123, 47, 255, 0.1);
+  color: var(--accent-energy);
+  border-right-color: var(--accent-energy);
+}
+
+.ps-content {
+  flex: 1;
+  padding: 40px;
+  background: rgba(10, 0, 32, 0.2);
+}
+
+.ps-tab-view h3 {
+  margin-top: 0;
+  margin-bottom: 32px;
+  font-size: 20px;
+  color: #fff;
+}
+
+.ps-avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.ps-avatar-large {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-energy));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(123, 47, 255, 0.4);
+}
+
+.ps-form {
+  max-width: 600px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a0a0c0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ps-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  margin: 40px 0;
+}
+
+.ps-danger-zone h4 {
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.api-key-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.aki-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.aki-name {
+  font-weight: 700;
+  color: #fff;
+}
+
+.aki-code {
+  font-family: var(--font-mono);
+  color: var(--accent-energy);
+  background: rgba(0, 229, 255, 0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.aki-date {
+  font-size: 11px;
+  color: #606080;
+}
+
+.flex-row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

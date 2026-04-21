@@ -1,0 +1,243 @@
+/* ============================================
+   TrainingView — "Quantum Training Chamber"
+   Updated for redesign spec consistency
+   ============================================ */
+.training-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 0 var(--space-sm);
+  min-height: 0;
+}
+
+/* ── Header ── */
+.tv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) var(--space-lg);
+  flex-shrink: 0;
+}
+
+.tv-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.tv-epoch-badge {
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--cyan-primary);
+  padding: 4px 14px;
+  background: var(--cyan-subtle);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: var(--radius-full);
+}
+
+.tv-metric-inline {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.tv-speed-control {
+  display: flex;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+}
+
+.speed-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s;
+  font-family: var(--font-mono);
+}
+
+.speed-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.speed-btn.active {
+  background: var(--accent-primary);
+  color: white;
+}
+
+.tv-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.tv-val.loss { color: var(--accent-secondary); }
+.tv-val.acc  { color: var(--color-success); }
+
+.tv-header-right {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* ── Main content ── */
+.tv-content {
+  flex: 1;
+  display: flex;
+  gap: var(--space-sm);
+  min-height: 0;
+}
+
+.tv-graph-section {
+  flex: 2;
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-sm);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-base);
+}
+
+.tv-architecture {
+  flex: 1;
+  padding: var(--space-md);
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.tv-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+}
+
+/* ── Layer diagram ── */
+.layer-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.layer-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.layer-bar-wrapper {
+  width: 100%;
+  height: 22px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.layer-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--cyan-primary));
+  border-radius: var(--radius-sm);
+  transition: width 0.5s ease;
+  min-width: 16px;
+}
+
+.layer-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.layer-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.layer-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.layer-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 0;
+}
+
+.connector-arrow {
+  font-size: 13px;
+  color: var(--accent-secondary);
+  opacity: 0.7;
+}
+
+.connector-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── Shockwave ── */
+.shockwave-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.shockwave-ring {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--accent-primary);
+  border-radius: 50%;
+  animation: shockwave 1s ease-out forwards;
+}
+
+/* ── Charts ── */
+.tv-charts {
+  flex-shrink: 0;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.tv-charts-grid {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.tv-chart-container {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.tv-chart-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Recharts tooltip override */
+.recharts-tooltip-wrapper {
+  z-index: 100;
+}
